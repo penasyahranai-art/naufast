@@ -1,5 +1,9 @@
 {
-  "platforms": {},
+  "platforms": {
+    "mock": {
+      "loadingScreenType": "none"
+    }
+  },
   "advertisement": {
     "interstitial": {
       "placements": [
