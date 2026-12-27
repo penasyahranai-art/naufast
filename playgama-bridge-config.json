@@ -1,0 +1,32 @@
+{
+  "platforms": {},
+  "advertisement": {
+    "interstitial": {
+      "placements": [
+        {
+          "id": "match_end"
+        }
+      ]
+    },
+    "rewarded": {
+      "placements": [
+        {
+          "id": "double_coins"
+        },
+        {
+          "id": "shop_coins"
+        }
+      ]
+    }
+  },
+  "saas": {
+    "publicToken": "cmy32imre0cwxhh0h1x62is7a"
+  },
+  "device": {
+    "useBuiltInOrientationPopup": false,
+    "supportedOrientations": [
+      "portrait",
+      "landscape"
+    ]
+  }
+}
