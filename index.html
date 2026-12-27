@@ -56,12 +56,12 @@ input:focus{outline:none;border-color:var(--y)}
 #langs button[aria-pressed=true]{background:var(--y);color:var(--k)}
 /* room */
 #codeRow{display:grid;grid-template-columns:1fr auto;gap:8px}
-#codeRow input{width:100%;min-height:52px;font:800 24px "Saira Semi Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+#codeRow input{width:100%;min-height:52px;font:800 24px "Saira Semi Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase}
 #codeMsg:empty,#err:empty{display:none}
 #codeMsg{color:#ffb59c}
 #lbCode{background:#0d1014;border-radius:8px;padding:12px;display:grid;justify-items:center;gap:4px;font-size:14px;color:#c3c9d2}
 #lbCode[hidden],#lbHost[hidden],#lobby button[hidden]{display:none}
-#lbCode strong{font:800 40px/1 "Saira Semi Condensed",sans-serif;letter-spacing:.12em;color:#fff;margin-right:-.12em}
+#lbCode strong{font:800 46px/1 "Saira Semi Condensed",sans-serif;letter-spacing:.12em;color:#fff;margin-right:-.12em}
 #lbCode div{display:flex;gap:8px;margin-top:6px}
 #lbHost{display:grid;gap:8px}
 #lbMsg{font-weight:600;color:#fff!important}
@@ -72,6 +72,18 @@ input:focus{outline:none;border-color:var(--y)}
 #lbList small,#board small{color:#aab2bd;font-size:13px;flex:1;white-space:nowrap}
 #lbList em{font-style:normal;font-size:13px;font-weight:800;color:var(--y)}
 .me{box-shadow:inset 0 0 0 2px var(--y)}
+/* layar muat dan nama */
+#load{position:absolute;inset:0;z-index:30;background:#0d1014;display:grid;align-content:center;justify-items:center;gap:22px;padding:24px;transition:opacity .35s}
+#load.off{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+#load h1{width:min(430px,78vw);margin:0}
+#loadBar{width:min(300px,62vw);height:6px;border-radius:3px;background:#272d36;overflow:hidden}
+#loadBar i{display:block;height:100%;width:0;background:var(--y);transition:width .2s}
+#loadT{margin:0;color:#c3c9d2;font-weight:600;font-size:15px;text-align:center;max-width:44ch;line-height:1.45}
+#load.bad #loadBar{display:none}#load.bad #loadT{color:#ffc3b0}
+#nameDlg{z-index:8}
+#nameDlg input{width:100%;min-height:54px;font-size:20px;font-weight:600}
+#lbList em.ok{color:#5fe09a}#lbList em.no{color:#aab2bd}
+#lbGo[aria-pressed=true]{background:#272d36;color:#fff}
 /* papan pemenang */
 #podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:6px;align-items:end;text-align:center}
 #podium div{border-radius:8px 8px 0 0;color:#0d1014;padding:8px 6px;display:grid;gap:1px;align-content:start;justify-items:center}
@@ -255,7 +267,7 @@ html.touch #stage.play .tb{display:block}html.touch .slot kbd{display:none}html.
   <div class="ov" id="friend" hidden><div class="card"><h2 data-t="priv">Private room</h2>
     <button class="go" id="mkBtn" data-t="mk">Create room</button>
     <label class="lbl" for="codeIn" data-t="or">or enter a friend’s code</label>
-    <div id="codeRow"><input id="codeIn" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="sec" id="jnBtn" data-t="jn">Join</button></div>
+    <div id="codeRow"><input id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="sec" id="jnBtn" data-t="jn">Join</button></div>
     <p id="codeMsg" role="alert"></p>
     <button class="sec" data-close data-t="back">Back</button></div></div>
 
@@ -267,6 +279,13 @@ html.touch #stage.play .tb{display:block}html.touch .slot kbd{display:none}html.
     <button class="go" id="lbGo" data-t="go">Start match</button>
     <button class="sec" id="lbBot" data-t="vsBot">Play the computer instead</button>
     <button class="sec" id="lbLeave" data-t="lv">Leave</button></div></div>
+
+  <div class="ov" id="nameDlg" hidden><form class="card"><h2 data-t="nmT">What should we call you?</h2>
+    <p data-t="nmS">Other players see this name.</p>
+    <input id="nameIn2" maxlength="14" autocomplete="off" spellcheck="false" enterkeyhint="done">
+    <button class="go" id="nameGo" type="submit" data-t="nmGo" disabled>Continue</button></form></div>
+
+  <div id="load" role="status"><h1 aria-label="NAUFAST"><svg viewBox="0 0 512 72" aria-hidden="true"><g transform="translate(15 1) skewX(-12)"><g fill="#fff"><path transform="translate(0)" d="M0 70V0H18L40 40V0H56V70H38L16 30V70Z"/><path transform="translate(61)" d="M0 70L20 0H40L60 70H43L30 24 17 70Z"/><path transform="translate(127)" d="M0 0H16V44L26 54H30L40 44V0H56V50L38 70H18L0 50Z"/><path transform="translate(193)" d="M0 70V0H52L47 16H16V28H42L37 43H16V70Z"/><path transform="translate(243)" d="M0 70L20 0H40L60 70H43L30 24 17 70Z"/><path transform="translate(307)" d="M50 0L45 16H20L16 20V24L20 28H40L50 38V56L38 70H2L7 54H30L34 50V46L30 42H12L0 31V12L12 0Z"/><path transform="translate(364)" d="M0 0H56L51 16H36V70H20V16H0Z"/></g><g fill="#ff6b2c"><path transform="translate(61)" d="M22 70L30 43 38 70Z"/><path transform="translate(243)" d="M22 70L30 43 38 70Z"/><path transform="translate(426)" d="M0 0H72L63 6H-2ZM-3 10H48L39 16H-5Z"/></g></g></svg></h1><div id="loadBar"><i></i></div><p id="loadT">Loading 0%</p></div>
 
   <div class="ov" id="pause" hidden><div class="card"><h2 id="pauseT">Paused</h2>
     <button class="go" id="resumeBtn" data-t="resume">Resume</button>
@@ -302,13 +321,15 @@ const TXT={
   snd:['Sound','Suara'],sndOn:['Turn sound on','Nyalakan suara'],sndOff:['Turn sound off','Matikan suara'],adGet:['Watch an ad: +{0} coins','Tonton iklan: +{0} koin'],adOk:['Ad finished. +{0} coins added.','Iklan selesai. +{0} koin ditambahkan.'],adNo:['Ad not finished. No coins added.','Iklan belum selesai. Koin tidak ditambahkan.'],winN:['{0} wins','{0} kemenangan'],win1:['{0} win','{0} kemenangan'],
   td0:['Press W A S D or the arrow keys to drive','Tekan W A S D atau panah untuk menyetir'],td1:['Aim your car at an opponent and hold Space to shoot','Arahkan mobil ke lawan, tahan Spasi untuk menembak'],td2:['Drive into a crate to get a special weapon','Tabrak kiriman untuk mendapat senjata spesial'],td3:['Press 1 to use the weapon','Tekan 1 untuk memakai senjatanya'],
   tt0:['Drag on the left side to drive','Geser jari di sisi kiri untuk menyetir'],tt1:['Aim your car at an opponent and hold Fire','Arahkan mobil ke lawan, tahan Tembak'],tt2:['Drive into a crate to get a special weapon','Tabrak kiriman untuk mendapat senjata spesial'],tt3:['Tap the weapon button to use it','Ketuk tombol senjata untuk memakainya'],
+  nmT:['What should we call you?','Siapa namamu?'],nmS:['Other players see this name.','Nama ini terlihat oleh pemain lain.'],nmGo:['Continue','Lanjut'],
+  rdy:['Ready','Siap'],nrdy:['Not ready','Belum siap'],unr:['Cancel ready','Batal siap'],waitR:['{0} of {1} players pressed Start','{0} dari {1} pemain sudah menekan Mulai'],
   quick:['Quick play','Main cepat'],quickS:['Against the computer','Lawan komputer'],rnd:['Random match','Main random'],rndS:['Real players online','Pemain sungguhan'],priv:['Private room','Room khusus'],privS:['Play with friends','Bersama teman'],
   arena:['Arena','Arena'],opp:['Opponents','Lawan'],shop:['Shop','Toko'],help:['Help','Bantuan'],name:['Player name','Nama pemain'],nameP:['Your name','Namamu'],lang:['Language','Bahasa'],
   loading:['Loading {0}%','Memuat {0}%'],loadAr:['Loading arena…','Memuat arena…'],fail:['Failed to load','Gagal memuat'],prev:['Previous car','Mobil sebelumnya'],next:['Next car','Mobil berikutnya'],colr:['Car color','Warna mobil'],swipe:['Swipe the car to change it','Geser mobil untuk menggantinya'],drv:['Driver: {0}, {1}','Driver: {0}, {1}'],
   cars:['Cars','Mobil'],skins:['Skins','Skin'],back:['Back','Kembali'],use:['Use','Pakai'],used:['In use','Dipakai'],own:['Owned','Milikmu'],coins:['{0} coins','{0} koin'],buy:['Buy {0}','Beli {0}'],short:['You need {0} more coins.','Koinmu kurang {0}.'],pickC:['Choose your car color.','Pilih warna mobilmu.'],carFail:['The car failed to load. Check your internet connection.','Mobil gagal dimuat. Periksa koneksi internet.'],
   hp:['Health','Darah'],spd:['Speed','Laju'],han:['Handling','Lincah'],ram:['Ramming','Tabrak'],
   pickA:['Choose arena','Pilih arena'],done:['Done','Selesai'],count:['How many','Jumlah'],diff:['Difficulty','Kesulitan'],diffN:['Tougher opponents pay more coins. These settings apply to quick play.','Makin sulit, makin banyak koin yang kamu dapat. Pengaturan ini untuk main cepat.'],
-  how:['How to play','Cara main'],how1:['Grab the crates that parachute into the arena, point your car at an opponent, then press the weapon button on the right. The last car standing wins.','Ambil kiriman yang jatuh dengan parasut, arahkan mobil ke lawan, lalu tekan tombol senjata di kanan. Mobil terakhir yang bertahan menang.'],
+  how:['How to play','Cara main'],how1:['Grab the crates that parachute into the arena, point your car at an opponent, then press the weapon button on the right. Keep shooting an oil drum to blow it up next to an opponent, and use the ramps to jump. The last car standing wins.','Ambil kiriman yang jatuh dengan parasut, arahkan mobil ke lawan, lalu tekan tombol senjata di kanan. Tembaki drum minyak sampai meledak di dekat lawan, dan pakai tanjakan untuk melompat. Mobil terakhir yang bertahan menang.'],
   how2:['<b>Keyboard:</b> <kbd>W A S D</kbd> or arrows to drive, <kbd>Space</kbd> to shoot, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> for weapons, <kbd>Shift</kbd> for turbo, <kbd>P</kbd> for the menu.','<b>Keyboard:</b> <kbd>W A S D</kbd> atau panah menyetir, <kbd>Spasi</kbd> tembak, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> senjata, <kbd>Shift</kbd> turbo, <kbd>P</kbd> menu.'],
   how3:['<b>Touch:</b> drag on the left side to drive. Hold <b>Fire</b> to shoot.','<b>Layar sentuh:</b> geser jari di sisi kiri untuk menyetir. Tahan <b>Tembak</b> untuk menembak.'],got:['Got it','Mengerti'],
   pause:['Pause','Jeda'],paused:['Paused','Jeda'],menuT:['Menu','Menu'],resume:['Resume','Lanjut'],quit:['Quit to home','Keluar ke beranda'],leave:['Leave match','Keluar dari pertandingan'],fire:['Fire','Tembak'],turbo:['Turbo','Turbo'],slots:['Special weapons','Senjata spesial'],slot0:['Empty weapon slot','Slot senjata kosong'],slotN:['{0}, {1} left','{0}, sisa {1}'],
@@ -316,10 +337,10 @@ const TXT={
   killed:['{0} took out {1}','{0} menghabisi {1}'],died:['{0} was wrecked','{0} hancur'],out:['You are out! Rank #{0}','Kamu tersingkir! Peringkat #{0}'],watchF:['Watching until someone wins… (sped up)','Menonton sampai ada pemenang… (dipercepat)'],watch:['Watching until someone wins…','Menonton sampai ada pemenang…'],
   win:['You win!','Kamu menang!'],wins:['{0} wins','{0} menang'],draw:['Everyone was wrecked!','Semua hancur!'],board:['Final standings','Urutan pemenang'],prize:['Rank #{0} reward','Hadiah peringkat #{0}'],bounty:['Take-down reward','Hadiah menghabisi lawan'],found:['Coins collected','Koin di arena'],total:['Your coins','Koinmu sekarang'],again:['Play again','Main lagi'],toLobby:['Back to room','Kembali ke room'],home:['Home','Beranda'],
   noGL:['This browser does not support WebGL, so the 3D game cannot run.','Browser ini tidak mendukung WebGL, jadi game 3D tidak bisa berjalan.'],noAs:['3D assets failed to load. Check your internet connection and reload the page.','Aset 3D gagal dimuat. Periksa koneksi internet lalu muat ulang halaman.'],noAr:['The arena failed to load. Check your internet connection.','Arena gagal dimuat. Periksa koneksi internet.'],
-  mk:['Create room','Buat room'],jn:['Join','Gabung'],or:['or enter a friend’s code','atau masukkan kode dari teman'],code:['Room code','Kode room'],codeP:['K7F2M9QA','K7F2M9QA'],bad:['The code has 8 letters or numbers.','Kode terdiri dari 8 huruf atau angka.'],copyC:['Copy code','Salin kode'],copyL:['Copy link','Salin tautan'],copied:['Copied','Tersalin'],
-  con:['Connecting…','Menghubungkan…'],find:['Looking for players…','Mencari pemain…'],alone:['No other players yet. Stay here and the match starts when someone joins.','Belum ada pemain lain. Tunggu di sini, pertandingan mulai saat ada yang masuk.'],start:['Match starts in {0}','Mulai dalam {0}'],waitH:['Waiting for {0} to start the match','Menunggu {0} memulai pertandingan'],waitF:['Share the code. You can start once a friend joins.','Bagikan kodenya. Kamu bisa mulai setelah ada teman yang masuk.'],readyH:['Everyone here? Start when you are ready.','Semua sudah masuk? Mulai kapan saja.'],busy:['A match is in progress. You will join the next one.','Pertandingan sedang berjalan. Kamu ikut di ronde berikutnya.'],prep:['Preparing the match…','Menyiapkan pertandingan…'],waitP:['Waiting for players…','Menunggu pemain…'],
-  noNet:['Online play is not available right now. Try again later.','Main daring sedang tidak tersedia. Coba lagi nanti.'],noRoom:['No room with that code. Check the code and try again.','Tidak ada room dengan kode itu. Periksa lagi kodenya.'],fullR:['That room is full or closed.','Room itu penuh atau sudah ditutup.'],noJoin:['Could not enter the room. Try again.','Tidak bisa masuk room. Coba lagi.'],lost:['Connection lost','Koneksi terputus'],
-  bots:['Computer cars','Mobil komputer'],go:['Start match','Mulai'],lv:['Leave','Keluar'],vsBot:['Play the computer instead','Lawan komputer saja'],host:['Host','Tuan rumah'],leftG:['{0} left','{0} keluar'],
+  mk:['Create room','Buat room'],jn:['Join','Gabung'],or:['or enter a friend’s code','atau masukkan kode dari teman'],code:['Room code','Kode room'],codeP:['K7PX','K7PX'],bad:['The code has 4 letters or numbers.','Kode terdiri dari 4 huruf atau angka.'],copyC:['Copy code','Salin kode'],copyL:['Copy link','Salin tautan'],copied:['Copied','Tersalin'],
+  con:['Connecting…','Menghubungkan…'],find:['Looking for players…','Mencari pemain…'],alone:['No other players yet. Stay here and the match starts when someone joins.','Belum ada pemain lain. Tunggu di sini, pertandingan mulai saat ada yang masuk.'],start:['Match starts in {0}','Mulai dalam {0}'],waitF:['Share the code. The match needs at least 2 players.','Bagikan kodenya. Pertandingan butuh minimal 2 pemain.'],readyH:['The match begins once every player has pressed Start.','Pertandingan mulai setelah semua pemain menekan Mulai.'],busy:['A match is in progress. You will join the next one.','Pertandingan sedang berjalan. Kamu ikut di ronde berikutnya.'],prep:['Preparing the match…','Menyiapkan pertandingan…'],waitP:['Waiting for players…','Menunggu pemain…'],
+  noNet:['Online play is not available right now. Try again later.','Main daring sedang tidak tersedia. Coba lagi nanti.'],noRoom:['No open room with that code. Check the code and try again.','Tidak ada room terbuka dengan kode itu. Periksa lagi kodenya.'],fullR:['That room is full or closed.','Room itu penuh atau sudah ditutup.'],noJoin:['Could not enter the room. Try again.','Tidak bisa masuk room. Coba lagi.'],lost:['Connection lost','Koneksi terputus'],
+  bots:['Computer cars','Mobil komputer'],go:['Start','Mulai'],lv:['Leave','Keluar'],vsBot:['Play the computer instead','Lawan komputer saja'],host:['Host','Tuan rumah'],leftG:['{0} left','{0} keluar'],
 };
 let langNow='en';
 const t_=(k,...a)=>{if(k==='kills'&&a[0]===1)k='kill1';let s=TXT[k][langNow==='id'?1:0];a.forEach((v,i)=>{s=s.replace('{'+i+'}',()=>v)});return s};
@@ -344,7 +365,8 @@ const PT=[
   {k:'laser',n:'Laser',col:'#c22fb4',w:11,ammo:1,d:'sinar yang menembus',f:'M2 9h7v6H2z',s:'M9 12h13M13 7l2 2M13 17l2-2M18 8l1 1.500M18 16l1-1.500'},
   {k:'ranjau',n:'Ranjau',col:'#b5561a',w:9,ammo:2,d:'3 ranjau dilempar ke lawan',f:'M12 6.500a6 6 0 1 0 0 12 6 6 0 0 0 0-12z',s:'M12 2.500v4M12 18.500v3M2.500 12.500H6M18 12.500h3.500M5 5.500l2.700 2.700M19 5.500l-2.700 2.700M5 19.500l2.700-2.700M19 19.500l-2.700-2.700'},
   {k:'perisai',n:'Perisai',col:'#0f9aa8',w:13,ammo:1,d:'menahan 80% kerusakan, 6 detik',f:'M12 2l8.500 3v6.500c0 5-3.500 8.500-8.500 10.500-5-2-8.500-5.500-8.500-10.500V5z'},
-  {k:'perbaikan',n:'Perbaikan',col:'#22a566',w:14,ammo:0,d:'langsung menambah 1 lapis darah',f:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z'}];
+  {k:'perbaikan',n:'Perbaikan',col:'#22a566',w:14,ammo:0,d:'langsung menambah 1 lapis darah',f:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z'},
+  {k:'gergaji',n:'Gergaji',full:'Gergaji putar',col:'#5b6472',w:13,ammo:1,d:'berputar mengelilingi mobil 8 detik',f:'M12 9.200a2.800 2.800 0 1 0 0 5.600 2.800 2.800 0 0 0 0-5.600zM12 .8a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM4.300 14.200a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19.700 14.200a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',s:'M8 4.700a8.300 8.300 0 0 0-4 7M16 4.700a8.300 8.300 0 0 1 4 7M8.500 19.800a8.300 8.300 0 0 0 7 0'}];
 const WP=Object.fromEntries(PT.map(t=>[t.k,t]));
 const svg=t=>`<svg viewBox="0 0 24 24" aria-hidden="true">${t.f?`<path d="${t.f}" fill="#fff"/>`:''}${t.s?`<path d="${t.s}" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>`:''}</svg>`;
 const SKINS=[
@@ -380,8 +402,8 @@ const DRV={
   panser:{k:'baja',n:'Baja',d:'robot tempur bermata satu',s:.85,h:0,k2:1.12}};
 const ready=k=>!!(A3[CK[k].f||k]&&A3['c_'+DRV[k].k]);
 PT.forEach(t=>t.full=t.full||t.n);
-loc(PT,'n',['Missile','Bomb','Tornado','Lightning','Ice','Laser','Mines','Shield','Repair']);loc(PT,'full',['Missile','Bomb','Tornado','Lightning','Ice cannon','Laser','Mines','Shield','Repair']);
-loc(PT,'d',['chases an opponent','huge explosion','lifts and spins cars','strikes up to 3 opponents','freezes an opponent','beam that cuts through cars','3 mines thrown at an opponent','blocks 80% of damage for 6 seconds','restores 1 health layer at once']);
+loc(PT,'n',['Missile','Bomb','Tornado','Lightning','Ice','Laser','Mines','Shield','Repair','Saws']);loc(PT,'full',['Missile','Bomb','Tornado','Lightning','Ice cannon','Laser','Mines','Shield','Repair','Orbit saws']);
+loc(PT,'d',['chases an opponent','huge explosion','lifts and spins cars','strikes up to 3 opponents','freezes an opponent','beam that cuts through cars','3 mines thrown at an opponent','blocks 80% of damage for 6 seconds','restores 1 health layer at once','circle your car for 8 seconds']);
 loc(DIFF,'n',['Easy','Normal','Hard']);
 loc(SKINS,'n',['Plain','Racing Stripes','Camo','Checkers','Tiger','Carbon','Flames','Kawung Batik','Galaxy','Lava','Gold']);
 loc(CARS,'n',['Rally','Hopper','Pickup','Buggy','Sport','Plow Truck','Armored']);
@@ -497,7 +519,14 @@ function applyLang(){
   if(window.THREE_SIGNS)window.THREE_SIGNS();
 }
 $('langs').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.lang=b.dataset.l;save();refresh()};
-$('nameIn').oninput=()=>{S.name=cleanName($('nameIn').value);save()};$('nameIn').onblur=()=>{$('nameIn').value=S.name};$('nameIn').onkeydown=e=>{if(e.key==='Enter')$('nameIn').blur()};
+$('nameIn').oninput=()=>{S.name=cleanName($('nameIn').value);save()};let nameNext=null;
+// nama wajib diisi sebelum memilih mode
+function needName(fn){if(S.name){fn();return}nameNext=fn;const i=$('nameIn2');i.value='';i.placeholder=t_('nameP');$('nameGo').disabled=true;$('nameDlg').hidden=false;setTimeout(()=>i.focus(),60)}
+$('nameIn2').oninput=()=>{$('nameGo').disabled=!cleanName($('nameIn2').value)};
+$('nameDlg').firstElementChild.onsubmit=e=>{e.preventDefault();const n=cleanName($('nameIn2').value);if(!n)return;S.name=n;save();$('nameIn').value=n;$('nameIn2').blur();$('nameDlg').hidden=true;const f=nameNext;nameNext=null;if(f)f()};
+const loadPct=p=>{$('loadT').textContent=t_('loading',p);$('loadBar').firstElementChild.style.width=p+'%'};
+const loadBad=m=>{$('load').classList.add('bad');$('loadT').textContent=m};
+$('nameIn').onblur=()=>{$('nameIn').value=S.name};$('nameIn').onkeydown=e=>{if(e.key==='Enter')$('nameIn').blur()};
 function drawLobbyOpts(){
   const ro=(el,items,cur,on)=>{el.innerHTML=items.map((t,i)=>`<button class="opt" aria-pressed="${i===cur}" data-i="${i}">${t}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;on(+b.dataset.i);drawLobbyOpts()}};
   if(!AR[net.ar])net.ar=S.arena;ro($('lbAr'),ARENAS.map(a=>a.n),ARENAS.findIndex(a=>a.k===net.ar),i=>{net.ar=ARENAS[i].k;useArena(net.ar)});
@@ -507,18 +536,18 @@ var slotSig='',lbSig='';
 refresh();
 
 let THREE,GLTFLoader,mergeGeometries;
-const failLoad=e=>{$('err').textContent=t_('noAs');setModes(false,t_('fail'));throw e};
+const failLoad=e=>{loadBad(t_('noAs'));setModes(false,t_('fail'));throw e};
 try{THREE=await import('three');({GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js'));({mergeGeometries}=await import('three/addons/utils/BufferGeometryUtils.js'))}catch(e){failLoad(e)}
 let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}
-catch(e){$('err').textContent=t_('noGL');throw e}
+catch(e){loadBad(t_('noGL'));throw e}
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 stage.prepend(renderer.domElement);
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
 
 /* ---------- aset dari Blender ---------- */
-const FILES={car: 2517, wheel: 1042, props: 727, extra: 420, c_volt: 1599, crowd: 839, arena: 9966}; // model GLB dari Blender, disimpan sebagai base64 dalam JSON
+const FILES={car: 2517, wheel: 1042, props: 727, extra: 420, c_volt: 1599, crowd: 839, arena: 9966, baru: 698}; // model GLB dari Blender, disimpan sebagai base64 dalam JSON
 if(S.car!=='reli')FILES[S.car]=FILES['c_'+DRV[S.car].k]=1800;
 if(AR[S.arena].obst)FILES.obst=1493;
 const A3={},got={},total=Object.values(FILES).reduce((a,b)=>a+b)*750;
@@ -541,7 +570,7 @@ const getTx=n=>txJobs[n]||(txJobs[n]=texTL.loadAsync(`assets/${n}.jpg`).catch(e=
 const arenaFiles=a=>Promise.all([...a.tx.map(n=>n?getTx(n):null),a.obst&&!A3.menara?glbJob('obst'):null]);
 const glbJobs={},glbJob=(k,t)=>glbJobs[k]||(glbJobs[k]=loadGlb(k,t).catch(e=>{delete glbJobs[k];throw e}));
 async function loadAssets(){
-  const jobs=Object.keys(FILES).map(k=>glbJob(k,n=>{got[k]=n;const pc=Math.min(99,Math.round(Object.values(got).reduce((a,b)=>a+b)/total*100));$('startT').textContent=t_('loading',pc);try{bridge.setGameLoadingProgress(pc)}catch(e){}}));
+  const jobs=Object.keys(FILES).map(k=>glbJob(k,n=>{got[k]=n;const pc=Math.min(99,Math.round(Object.values(got).reduce((a,b)=>a+b)/total*100));loadPct(pc);try{bridge.setGameLoadingProgress(pc)}catch(e){}}));
   await Promise.all([...jobs,arenaFiles(AR[S.arena])]);return true;
 }
 let TX;try{TX=await loadAssets()}catch(e){failLoad(e)}
@@ -681,7 +710,7 @@ function fillStand(st,az,idx){
   for(let i=0;i<6;i++)face(A3.tower.clone(),(i*2+.5)/12*Math.PI*2,R+9);
 }
 /* ---------- arena yang bisa dipilih ---------- */
-const obs=[],pools=[];let arenaG=null,arenaNow='',arenaWant='';
+const obs=[],pools=[],drums=[],ramps=[];const solid=()=>obs.concat(pools,ramps);let arenaG=null,arenaNow='',arenaWant='';
 const lavaU={uT:{value:0}},lavaMat=new THREE.ShaderMaterial({uniforms:lavaU,vertexShader:'varying vec2 v;void main(){v=(modelMatrix*vec4(position,1.)).xz;gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);}',
   fragmentShader:`varying vec2 v;uniform float uT;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
   float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
@@ -689,19 +718,34 @@ const lavaU={uT:{value:0}},lavaMat=new THREE.ShaderMaterial({uniforms:lavaU,vert
   #include <colorspace_fragment>
   }`});
 function buildArena(k){
-  if(arenaG)scene.remove(arenaG);arenaG=new THREE.Group();scene.add(arenaG);obs.length=pools.length=0;
+  if(arenaG)scene.remove(arenaG);arenaG=new THREE.Group();scene.add(arenaG);obs.length=pools.length=drums.length=ramps.length=0;
   const put=(o,x,z,ry=0,sc=1)=>{o.position.set(x,0,z);o.rotation.y=ry;o.scale.setScalar(sc);arenaG.add(o)};
   const ring=(n,r,off,f)=>{for(let k=0;k<n;k++){const t=k/n*Math.PI*2+off;f(Math.cos(t)*r,Math.sin(t)*r,t,k)}};
   const round=(m,r,sc=1)=>(x,z)=>{put(A3[m].clone(),x,z,Math.random()*6,sc);obs.push({x,z,r:r*sc})};
   const boxes=cc=>(x,z,t,k)=>{const a=t+(k%2?.5:Math.PI/2),ux=Math.cos(a),uz=Math.sin(a);put(tinted(A3.container,cc[k%cc.length]),x,z,-a);for(const d of [-4.4,-1.5,1.5,4.4])obs.push({x:x+ux*d,z:z+uz*d,r:2.4})};
-  const small=(x,z,t,k)=>{const b=k%2;put(b?tinted(A3.drums,['#b8341f','#2d6a8c','#c08a1e'][k%3]):A3.tires.clone(),x,z,t);obs.push({x,z,r:b?1.8:2.1})};
-  if(k==='gurun'){ring(6,28,Math.PI/6,round('pillar',3.3));ring(8,84,Math.PI/8,round('crate',3.3));ring(4,45,Math.PI/4,boxes(['#1f5f8f','#a8321f','#3f6b3a','#b5761a']));ring(10,98,.31,small)}
-  if(k==='kota'){ring(6,27,Math.PI/6,round('menara',2.9));ring(6,50,0,boxes(['#3f6fc0','#b03a72','#2f9aa8']));ring(6,76,Math.PI/6,round('menara',2.9));ring(12,96,.13,(x,z,t,k)=>k%3?small(x,z,t,k):round('crate',3.3)(x,z))}
-  if(k==='es'){ring(5,30,.3,round('kristal',3.1));ring(8,64,.2,round('kristal',3.1,1.15));ring(10,93,.5,round('kristal',3.1,.7))}
-  if(k==='lahar'){ring(5,29,.3,round('basal',3.1));ring(9,86,.2,round('basal',3.1,1.1));ring(8,100,.6,small);
+  const tires=(x,z,t)=>{put(A3.tires.clone(),x,z,t);obs.push({x,z,r:2.1,h:2.6})};
+  const drum=(x,z,t,k)=>{const m=tinted(A3.drums,['#b8341f','#c2461c','#c08a1e'][k%3]);put(m,x,z,t);const q={x,z,r:1.8,h:2.6,m,hp:DRUM_HP,dead:false,t:0,fuse:0,by:null};q.drum=q;drums.push(q);obs.push(q)};
+  const RC={gurun:'#c2551f',kota:'#6a3fb0',es:'#2f7fc0',lahar:'#8f2a18'}[k],ramp=(x,z,t,k)=>{const a=t+(k%2?-1:1)*Math.PI/2;put(tinted(A3.ramp,RC),x,z,-a);ramps.push({x,z,a,r:6.6,ux:Math.cos(a),uz:Math.sin(a),ramp:1})};
+  if(k==='gurun'){ring(3,28,Math.PI/6,round('pillar',3.3));ring(4,86,Math.PI/4,round('crate',3.3));ring(2,45,Math.PI/4,boxes(['#1f5f8f','#a8321f']));ring(3,99,.31,tires)}
+  if(k==='kota'){ring(3,27,Math.PI/6,round('menara',2.9));ring(3,50,0,boxes(['#3f6fc0','#b03a72','#2f9aa8']));ring(3,80,Math.PI/3,round('menara',2.9));ring(4,97,.13,(x,z,t,k)=>k%2?tires(x,z,t):round('crate',3.3)(x,z))}
+  if(k==='es'){ring(3,30,.3,round('kristal',3.1));ring(4,68,.2,round('kristal',3.1,1.15));ring(4,95,.9,round('kristal',3.1,.7))}
+  if(k==='lahar'){ring(3,29,.3,round('basal',3.1));ring(4,88,.2,round('basal',3.1,1.1));ring(3,100,.6,tires);
     const rim=new THREE.MeshStandardMaterial({color:'#1b1513',roughness:1});
-    ring(5,54,.93,(x,z)=>{const r=8.5,c=new THREE.Mesh(new THREE.CircleGeometry(r,40),lavaMat);c.rotation.x=-Math.PI/2;c.position.set(x,.05,z);const t=new THREE.Mesh(new THREE.TorusGeometry(r,.55,7,44),rim);t.rotation.x=-Math.PI/2;t.scale.z=.45;t.position.set(x,.03,z);t.receiveShadow=true;arenaG.add(c,t);pools.push({x,z,r})})}
+    ring(3,54,.93,(x,z)=>{const r=8.5,c=new THREE.Mesh(new THREE.CircleGeometry(r,40),lavaMat);c.rotation.x=-Math.PI/2;c.position.set(x,.05,z);const t=new THREE.Mesh(new THREE.TorusGeometry(r,.55,7,44),rim);t.rotation.x=-Math.PI/2;t.scale.z=.45;t.position.set(x,.03,z);t.receiveShadow=true;arenaG.add(c,t);pools.push({x,z,r})})}
+  // tanjakan dan drum ditaruh di celah yang kosong; hasilnya sama di semua pemain
+  const free=(x,z,m)=>obs.concat(pools,ramps).every(o=>Math.hypot(o.x-x,o.z-z)>o.r+m);
+  const fill=(n,rs,m,f)=>{let k=0;for(let i=0;i<n;i++)for(let j=0;j<40;j++){const r=rs[(i+(j>>3))%rs.length],t=(i/n+(j%8)*.021*(j%2?1:-1))*Math.PI*2+.55,x=Math.cos(t)*r,z=Math.sin(t)*r;if(free(x,z,m)){f(x,z,t,k++);break}}};
+  fill(4,[46,74,52,78],8.5,ramp);fill(7,[70,38,88,56],6,drum);
 }
+/* drum minyak: ditembak terus akan berasap, terbakar, lalu meledak */
+const DRUM_HP=42;
+function hitDrum(q,d,by){if(q.dead)return;q.hp-=d;q.by=by;if(guest()){q.hp=Math.max(2,q.hp);return}if(q.hp<=0)blowDrum(q,by)}
+function drumDown(q){q.dead=true;q.t=26;q.fuse=0;q.m.visible=false;const i=obs.indexOf(q);if(i>=0)obs.splice(i,1)}
+function drumUp(q){q.dead=false;q.hp=DRUM_HP;q.fuse=0;q.by=null;q.m.visible=true;if(!obs.includes(q))obs.push(q)}
+function blowDrum(q,by){if(q.dead)return;evt('d',Math.max(0,ci(by)),drums.indexOf(q),by?1:0);drumDown(q);explode(q.x,q.z,13.5,84,by,2,true)}
+/* tanjakan: tinggi permukaan di titik mana pun */
+const RL=11,RW=8,RH=3.2;
+function groundAt(x,z){let g=0;for(const r of ramps){const dx=x-r.x,dz=z-r.z,u=(dx*r.ux+dz*r.uz)/RL+.5,v=dz*r.ux-dx*r.uz;if(u>=0&&u<=1&&Math.abs(v)<RW/2)g=Math.max(g,RH*u**1.5)}return g}
 const envs={};
 async function useArena(k){
   if(k===arenaWant)return;arenaWant=k;const a=AR[k],first=!arenaNow;
@@ -840,15 +884,16 @@ function clearWorld(){
   for(const o of [...lobs,...winds,...bolts,...coins])scene.remove(o.m);
   for(const c of cars)if(c.mesh.beam)scene.remove(c.mesh.beam);
   lobs=[];winds=[];bolts=[];coins=[];useQ=[];coinT=0;
+  for(const q of drums)drumUp(q);for(const c of cars)if(c.mesh.saws)scene.remove(c.mesh.saws);
   cars=[];shots=[];mines=[];picks=[];wrecks=[];feed=[];toast=null;banner=null;elimOrder=[];time=0;pickT=0;
 }
 function spawnOff(n){let best=0,bs=-1;for(let k=0;k<24;k++){const o=k/24*Math.PI*2/n;let m=1e9;
-  for(let i=0;i<n;i++){const t=o+i/n*Math.PI*2;for(const q of obs){const ux=Math.cos(t),uz=Math.sin(t),al=q.x*ux+q.z*uz;if(al>32&&al<70)m=Math.min(m,Math.abs(q.z*ux-q.x*uz)-q.r)}}if(m>bs){bs=m;best=o}}return best}
+  for(let i=0;i<n;i++){const t=o+i/n*Math.PI*2;for(const q of solid()){const ux=Math.cos(t),uz=Math.sin(t),al=q.x*ux+q.z*uz;if(al>32&&al<74)m=Math.min(m,Math.abs(q.z*ux-q.x*uz)-q.r)}}if(m>bs){bs=m;best=o}}return best}
 function makeCar(i,n,isPlayer,col,name,skin,ck='reli',human=isPlayer){
   const car=CK[ck];
   const ang=i/n*Math.PI*2+spawnOff(n),r=62,d=DIFF[df()];
   const c={human,peer:null,x:Math.cos(ang)*r,z:Math.sin(ang)*r,vx:0,vz:0,a:ang+Math.PI,car,r:car.r,gy:car.tur[1]+.37,max:car.hp,hp:car.hp,hpv:car.hp,boost:100,heat:0,over:false,cd:0,spCd:0,
-    slots:[],shield:0,frz:0,las:0,y:0,vy:0,alive:true,col,name,isPlayer,acc:(human?39:d.acc*rnd(.96,1.04))*car.sp,kills:0,lastHit:null,lastHitT:-9,
+    slots:[],shield:0,saw:0,sawA:0,air:false,jmp:false,clv:0,pit:0,frz:0,las:0,y:0,vy:0,alive:true,col,name,isPlayer,acc:(human?39:d.acc*rnd(.96,1.04))*car.sp,kills:0,lastHit:null,lastHitT:-9,
     flash:0,boosting:false,slip:0,steer:0,wr:0,
     ai:{t:0,tg:null,agg:d.agg,rev:0,revSt:1,lastMove:0,boostLike:Math.random()<d.boost}};
   c.mesh=carMesh(col,skin,car);return c;
@@ -984,7 +1029,8 @@ function aiCtl(c,dt){
   const ctl=steerTo(c,gx,gz,A.agg);if(AR[arenaNow].grip&&Math.abs(ctl.da)>.45&&spd>9)ctl.th*=.3;
   // obstacle avoidance
   const fx=Math.cos(c.a),fz=Math.sin(c.a);
-  for(const o of obs.concat(wrecks,pools)){
+  for(const o of obs.concat(wrecks,pools,ramps)){
+    if(o.ramp&&(c.air||c.y>.2||(o.ux*fx+o.uz*fz>.86&&Math.abs((o.z-c.z)*o.ux-(o.x-c.x)*o.uz)<3)))continue;
     const rx=o.x-c.x,rz=o.z-c.z,ahead=rx*fx+rz*fz,side=-rx*fz+rz*fx;
     if(ahead>0&&ahead<13&&Math.abs(side)<o.r+2.6){ctl.st=side>0?-1:1;break}
   }
@@ -994,7 +1040,8 @@ function aiCtl(c,dt){
   ctl.b=fight&&A.boostLike&&Math.abs(da)<.25&&td>10&&td<45&&c.boost>40;
   if(c.slots.length&&c.spCd<=0&&Math.random()<d.spec*dt*1.5){
     const i=Math.floor(Math.random()*c.slots.length),k=c.slots[i].k,tc=aimTarget(c);
-    if(k==='perisai'){if(c.hp<c.max*.75&&time-c.lastHitT<1&&c.shield<=0)ctl.use=i}
+    if(k==='gergaji'){if(foes.some(o=>Math.hypot(o.x-c.x,o.z-c.z)<13))ctl.use=i}
+    else if(k==='perisai'){if(c.hp<c.max*.75&&time-c.lastHitT<1&&c.shield<=0)ctl.use=i}
     else if(tc){const dd=Math.hypot(tc.x-c.x,tc.z-c.z);if(dd>7&&dd<(k==='bom'||k==='ranjau'?50:75)&&(k==='petir'||!blocked(c,tc)))ctl.use=i}
   }
   return ctl;
@@ -1016,9 +1063,9 @@ function fireBullet(c,err){
   const a=aimAngle(c)+err+rnd(-.02,.02),fx=Math.cos(a),fz=Math.sin(a),sp=150;
   const ox=Math.cos(c.a),oz=Math.sin(c.a);
   const m=getBullet(),x=c.x+ox*1.3,z=c.z+oz*1.3;
-  m.position.set(x,c.gy,z);m.rotation.set(0,-a,0);
-  shots.push({kind:'b',m,x,z,y:c.gy,vx:fx*sp+c.vx,vz:fz*sp+c.vz,life:.65,owner:c,dmg:2.6});
-  P(x,c.gy,z,c.vx,0,c.vz,.07,.5,1,'#ffe9a0');c.mesh.spin=30;
+  const gy=c.gy+(c.y<4?c.y*.5:0);m.position.set(x,gy,z);m.rotation.set(0,-a,0);
+  shots.push({kind:'b',m,x,z,y:gy,vx:fx*sp+c.vx,vz:fz*sp+c.vz,life:.65,owner:c,dmg:2.6});
+  P(x,c.gy+c.y,z,c.vx,0,c.vz,.07,.5,1,'#ffe9a0');c.mesh.spin=30;
   sfx('gun',.16*(c.isPlayer?1:near(c.x,c.z)));
 }
 // lawan di depan mobil; yang tidak terhalang didahulukan
@@ -1046,7 +1093,7 @@ function throwMines(c,t){
   for(const o of [-5,0,5])lob(c,'ranjau',t,c.x+Math.cos(a)*L+nx*o,c.z+Math.sin(a)*L+nz_*o,o);sfx('whoosh',.4*vol(c),1.3);
 }
 function landMine(l,x,z){
-  const m=l.m,p=part(m,/lens/),tm=p.material=p.material.clone();m.position.set(x,0,z);m.rotation.set(0,0,0);
+  const m=l.m,p=part(m,/lens/),tm=p.material=p.material.clone();m.position.set(x,groundAt(x,z),z);m.rotation.set(0,0,0);
   mines.push({x,z,arm:.12,owner:l.owner,m,tm,life:28});
 }
 function makeWind(c,t){
@@ -1078,9 +1125,11 @@ function useSlot(c,i){
   evt('u',ci(c),PT.findIndex(q=>q.k===k),ci(t));shoot(c,k,t);
   c.spCd=.4;if(--s.n<=0)c.slots.splice(i,1);
 }
+const snd={saw:v=>sfx('laser',.4*v,.7),cut:v=>sfx('crash',.5*v,1.5),jump:v=>sfx('whoosh',.35*v,.8)};
+const sawAt=(c,k)=>{const a=(c.sawA||0)+k*Math.PI*2/3,r=c.r+2.7;return [c.x+Math.cos(a)*r,c.z+Math.sin(a)*r]};
 function shoot(c,k,t){
   if(k==='rudal')fireRocket(c,t);else if(k==='bom')throwBomb(c,t);else if(k==='tornado')makeWind(c,t);else if(k==='petir')strike(c,t);
-  else if(k==='es')fireIce(c,t);else if(k==='laser')c.las=1.5;else if(k==='ranjau')throwMines(c,t);else if(k==='perisai'){c.shield=6;sfx('shield',.5*vol(c))}
+  else if(k==='es')fireIce(c,t);else if(k==='laser')c.las=1.5;else if(k==='ranjau')throwMines(c,t);else if(k==='gergaji'){c.saw=8;c.sawA=0;snd.saw(vol(c))}else if(k==='perisai'){c.shield=6;sfx('shield',.5*vol(c))}
 }
 function fireRocket(c,t){
   const a=t?dirTo(c,t):c.a,x=c.x+Math.cos(c.a)*3,z=c.z+Math.sin(c.a)*3;
@@ -1097,9 +1146,10 @@ function hurt(c,dmg,by){
   c.hp-=dmg;c.flash=.12;if(c===player)hitGlow=Math.min(1,hitGlow+dmg/28);
   if(by&&by!==c){by.hitT=time;c.lastHit=by;c.lastHitT=time}
 }
-function explode(x,z,r,dmg,owner,big=1){
+function explode(x,z,r,dmg,owner,big=1,self=false){
+  if(!guest())for(const q of drums)if(!q.dead&&!(q.fuse>0)&&Math.hypot(q.x-x,q.z-z)<r+1.5){q.fuse=.16+Math.random()*.12;q.by=owner}
   for(const c of cars){if(!c.alive)continue;const dx=c.x-x,dz=c.z-z,d=Math.hypot(dx,dz);if(d>r)continue;
-    if(c===owner&&c.alive)continue;const f=1-d/r*.6;hurt(c,dmg*f,owner);c.vy=Math.max(c.vy,7*big*(1-d/r));const nx=d>.01?dx/d:Math.cos(Math.random()*7),nzz=d>.01?dz/d:Math.sin(Math.random()*7),imp=26*(1-d/r);
+    if(c===owner&&c.alive&&!self)continue;const f=1-d/r*.6;hurt(c,dmg*f,c===owner?null:owner);c.vy=Math.max(c.vy,7*big*(1-d/r));const nx=d>.01?dx/d:Math.cos(Math.random()*7),nzz=d>.01?dz/d:Math.sin(Math.random()*7),imp=26*(1-d/r);
     c.vx+=nx*imp;c.vz+=nzz*imp}
   for(let i=0;i<22*big;i++)P(x,1+Math.random()*2,z,rnd(-14,14)*big,rnd(4,16)*big,rnd(-14,14)*big,rnd(.4,.8)*big,rnd(.8,1.6)*big,1.5,i%3?'#ff8a1a':'#ffd34d',10);
   for(let i=0;i<12*big;i++)P(x+rnd(-2,2)*big,1.5,z+rnd(-2,2)*big,rnd(-3,3)*big,rnd(2,6)*big,rnd(-3,3)*big,rnd(1,1.8),rnd(1.2,2)*big,2.5,'#4a4a4a',0,.7);
@@ -1114,13 +1164,13 @@ const symMats=PT.map(t=>new THREE.SpriteMaterial({depthWrite:false,toneMapped:fa
 const beamMats=PT.map(t=>addM(t.col,.22));
 const ringMats=PT.map(t=>new THREE.MeshBasicMaterial({color:t.col,transparent:true,opacity:.6,side:THREE.DoubleSide}));
 function spawnCoin(x,z,vy=0){
-  if(x===undefined){for(let k=0;k<20;k++){const a=Math.random()*7,r=Math.sqrt(Math.random())*(R-12);x=Math.cos(a)*r;z=Math.sin(a)*r;if(!obs.concat(pools).some(o=>Math.hypot(o.x-x,o.z-z)<o.r+2.5))break}}
+  if(x===undefined){for(let k=0;k<20;k++){const a=Math.random()*7,r=Math.sqrt(Math.random())*(R-12);x=Math.cos(a)*r;z=Math.sin(a)*r;if(!solid().some(o=>Math.hypot(o.x-x,o.z-z)<o.r+2.5))break}}
   const m=A3.coin.clone();m.scale.setScalar(1.15);m.position.set(x,1.2,z);scene.add(m);coins.push({x,z,y:1.2,vy,vx:vy?rnd(-6,6):0,vz:vy?rnd(-6,6):0,m,ph:Math.random()*6});
 }
 function spawnPick(ground){
   for(let tries=0;tries<30;tries++){
     const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random())*(R-10),x=Math.cos(a)*r,z=Math.sin(a)*r;
-    if(obs.concat(pools).some(o=>Math.hypot(o.x-x,o.z-z)<o.r+3))continue;
+    if(solid().some(o=>Math.hypot(o.x-x,o.z-z)<o.r+3))continue;
     if(picks.some(p=>Math.hypot(p.x-x,p.z-z)<12))continue;
     let q=Math.random()*PT.reduce((a,t)=>a+t.w,0),ti=0;while((q-=PT[ti].w)>0&&ti<PT.length-1)ti++;
     const p=addPick(ti,x,z,ground?0:30);p.id=++net.ids||0;return;
@@ -1172,9 +1222,9 @@ function physics(c,ctl,dt){
   c.heat=Math.max(0,c.heat-32*(c.car.cool||1)*dt);if(c.over&&c.heat<25)c.over=false;
   c.cd-=dt;c.spCd-=dt;
   if(c.frz>0){c.frz-=dt;ctl=null;c.vx*=1-3*dt;c.vz*=1-3*dt;if(c.frz<=0)for(let i=0;i<10;i++)P(c.x,1.5,c.z,rnd(-7,7),rnd(2,7),rnd(-7,7),.5,.35,0,'#d8f4ff',14)}
-  if(c.y>0||c.vy>0){ // terlempar ke udara
-    c.vy-=26*dt;c.y+=c.vy*dt;if(c.y>.4)ctl=null;
-    if(c.y<=0){if(c.vy<-9)hurt(c,(-c.vy-9)*1.3,time-c.lastHitT<4?c.lastHit:null);if(c.vy<-6){for(let i=0;i<8;i++)P(c.x+rnd(-2,2),.4,c.z+rnd(-2,2),rnd(-5,5),1,rnd(-5,5),.6,.7,2,'#b9ab95',0,.5);sfx('thud',.7*near(c.x,c.z))}c.y=0;c.vy=0}
+  if(c.air||c.vy>0){ // di udara: terlempar ledakan atau melompat dari tanjakan
+    const gh=groundAt(c.x,c.z);c.air=true;c.vy-=26*dt;c.y+=c.vy*dt;if(c.y>gh+.4)ctl=null;
+    if(c.y<=gh){if(c.vy<-9&&!c.jmp)hurt(c,(-c.vy-9)*1.3,time-c.lastHitT<4?c.lastHit:null);if(c.vy<-6){for(let i=0;i<8;i++)P(c.x+rnd(-2,2),gh+.4,c.z+rnd(-2,2),rnd(-5,5),1,rnd(-5,5),.6,.7,2,'#b9ab95',0,.5);sfx('thud',.7*near(c.x,c.z));if(c===player&&c.jmp)shake=Math.min(1.6,shake+.35)}c.y=gh;c.vy=0;c.air=c.jmp=false;c.clv=0}
   }
   const th=ctl?ctl.th||0:0,st=ctl?ctl.st||0:0;
   const fx=Math.cos(c.a),fz=Math.sin(c.a);
@@ -1186,10 +1236,17 @@ function physics(c,ctl,dt){
   const fs=c.vx*fx+c.vz*fz;
   c.a+=st*2.5*c.car.tn*dt*clamp(fs/9,-1,1);
   c.steer+=(st-c.steer)*Math.min(1,dt*10);
-  const lx=-Math.sin(c.a),lz=Math.cos(c.a),vl=c.vx*lx+c.vz*lz,g=c.y>.4?0:Math.min(1,5.5*(AR[arenaNow].grip||1)*dt);
+  const lx=-Math.sin(c.a),lz=Math.cos(c.a),vl=c.vx*lx+c.vz*lz,g=c.air?0:Math.min(1,5.5*(AR[arenaNow].grip||1)*dt);
   c.vx-=lx*vl*g;c.vz-=lz*vl*g;c.slip=vl;
   const dr=1-1.1*dt;c.vx*=dr;c.vz*=dr;
-  c.x+=c.vx*dt;c.z+=c.vz*dt;c.wr+=fs*dt/.58;
+  const px=c.x,pz=c.z,sp=Math.hypot(c.vx,c.vz);c.x+=c.vx*dt;c.z+=c.vz*dt;c.wr+=fs*dt/.58;
+  if(ramps.length){const g=groundAt(c.x,c.z),lim=.55+sp*dt*.7;
+    if(g-c.y>lim+(c.air?.8:0)){if(guest()&&c!==player){c.y=g}else{ // menabrak sisi tanjakan
+      c.x=px;c.z=pz;if(groundAt(px,pz)-c.y>lim)c.y=groundAt(px,pz);if(sp>14){hurt(c,(sp-14)*.4,null);sfx('crash',.4*near(c.x,c.z),1.2)}c.vx*=-.35;c.vz*=-.35}}
+    else if(!c.air){
+      if(g<c.y-.35-sp*dt*.6){c.air=true;c.vy=clamp(c.clv,0,14);if(c.vy>4){c.jmp=true;snd.jump(vol(c));if(c===player)hype(.5)}}
+      else{c.clv=(g-c.y)/dt;c.y=g}}
+    else if(c.y<g){c.y=g}}
   if(boosting&&Math.random()<.8)P(c.x-fx*2.6,1,c.z-fz*2.6,-fx*8+rnd(-2,2),rnd(0,2),-fz*8+rnd(-2,2),.22,.5,.5,'#ffb020');
   if(c.hp<c.max*.4&&Math.random()<(1-c.hp/c.max/.4)*.4)P(c.x+fx*1.5,2,c.z+fz*1.5,rnd(-1,1),rnd(2,4),rnd(-1,1),1.2,.6,2,c.hp<c.max*.16?'#1c1a19':'#77726c',0,.6);
   if(Math.abs(vl)>9&&Math.random()<.3)P(c.x-fx*1.5,.4,c.z-fz*1.5,0,1,0,.6,.5,2,'#c9c9c9',0,.35);
@@ -1199,7 +1256,7 @@ function physics(c,ctl,dt){
   if(d>lim){const nx=c.x/d,nzz=c.z/d;c.x=nx*lim;c.z=nzz*lim;const vr=c.vx*nx+c.vz*nzz;
     if(vr>0){c.vx-=nx*vr*1.5;c.vz-=nzz*vr*1.5;if(vr>12){hurt(c,(vr-12)*.5,null);P(c.x+nx*1.5,1,c.z+nzz*1.5,0,3,0,.3,.4,0,'#ffd34d');sfx('crash',.4*near(c.x,c.z),1.2)}}}
   for(const o of obs.concat(wrecks)){
-    if(o.c===c)continue;
+    if(o.c===c||c.y>(o.c?2.2:o.h||99))continue;
     const dx=c.x-o.x,dz=c.z-o.z,dd=Math.hypot(dx,dz),md=o.r+c.r;
     if(dd<md&&dd>0){const nx=dx/dd,nzz=dz/dd;c.x=o.x+nx*md;c.z=o.z+nzz*md;const vr=c.vx*nx+c.vz*nzz;
       if(vr<0){c.vx-=nx*vr*1.5;c.vz-=nzz*vr*1.5;if(-vr>12){hurt(c,(-vr-12)*.5,null);sfx('crash',.4*near(c.x,c.z),1.2)}}}
@@ -1220,13 +1277,26 @@ function step(dt){
   }
   // laser
   for(const c of cars){if(c.las<=0)continue;c.las-=dt;if(!c.alive||c.frz>0){c.las=0;continue}
-    const t=aimTarget(c),a=t?dirTo(c,t):c.a,ux=Math.cos(a),uz=Math.sin(a);let L=100;
-    for(const o of obs){const rx=o.x-c.x,rz=o.z-c.z,al=rx*ux+rz*uz,sd=Math.abs(-rx*uz+rz*ux);if(al>0&&sd<o.r)L=Math.min(L,al-Math.sqrt(o.r*o.r-sd*sd))}
+    const t=aimTarget(c),a=t?dirTo(c,t):c.a,ux=Math.cos(a),uz=Math.sin(a);let L=100,hd=null;
+    for(const o of obs){const rx=o.x-c.x,rz=o.z-c.z,al=rx*ux+rz*uz,sd=Math.abs(-rx*uz+rz*ux);if(al>0&&sd<o.r){const q=al-Math.sqrt(o.r*o.r-sd*sd);if(q<L){L=q;hd=o.drum||null}}}if(hd)hitDrum(hd,70*dt,c);
     const pc=c.x*ux+c.z*uz;L=Math.min(L,-pc+Math.sqrt(Math.max(0,pc*pc+R*R-c.x*c.x-c.z*c.z)));c.lasA=a;c.lasL=L;
     for(const o of cars){if(o===c||!o.alive)continue;const rx=o.x-c.x,rz=o.z-c.z,al=rx*ux+rz*uz;if(al>0&&al<L+1&&Math.abs(-rx*uz+rz*ux)<2.2){hurt(o,40*dt,c);if(Math.random()<.5)P(o.x,1.6,o.z,rnd(-8,8),rnd(2,8),rnd(-8,8),.3,.25,0,'#ff9af0',12)}}
     if(Math.random()<.6)P(c.x+ux*L,2.2,c.z+uz*L,rnd(-5,5),rnd(1,6),rnd(-5,5),.3,.4,0,'#ff8ae8',8);
     if(Math.random()<.25)sfx('laser',.3*vol(c));
   }
+  // gergaji yang mengelilingi mobil
+  for(const c of cars){if(!(c.saw>0))continue;c.saw-=dt;if(!c.alive){c.saw=0;continue}c.sawA=(c.sawA||0)+5.2*dt;
+    for(let k=0;k<3;k++){const [x,z]=sawAt(c,k);
+      for(const o of cars){if(o===c||!o.alive||Math.abs(o.y-c.y)>2.4||Math.hypot(o.x-x,o.z-z)>o.r+1.35||time<(o.sawT||0))continue;
+        o.sawT=time+.26;hurt(o,27,c);if(!guest()){const d=Math.hypot(o.x-c.x,o.z-c.z)||1;o.vx+=(o.x-c.x)/d*9;o.vz+=(o.z-c.z)/d*9}
+        for(let j=0;j<12;j++)P(x,1.3,z,rnd(-13,13),rnd(2,10),rnd(-13,13),.35,.18,0,'#ffd34d',20);snd.cut(near(x,z));if(o===player||c===player)shake=Math.min(1.6,shake+.25)}
+      for(const q of drums)if(!q.dead&&Math.hypot(q.x-x,q.z-z)<3&&time>(q.sawT||0)){q.sawT=time+.26;hitDrum(q,12,c)}}}
+  // drum minyak
+  for(const q of drums){
+    if(q.dead){if(!guest()&&(q.t-=dt)<=0&&!cars.some(c=>c.alive&&Math.hypot(c.x-q.x,c.z-q.z)<7))drumUp(q);continue}
+    if(q.fuse>0&&(q.fuse-=dt)<=0&&!guest()){blowDrum(q,q.by);continue}
+    const f=q.hp/DRUM_HP;if(f<.65&&Math.random()<dt*14)P(q.x+rnd(-.8,.8),2.3,q.z+rnd(-.8,.8),rnd(-.5,.5),rnd(2,4),rnd(-.5,.5),1.1,.6,2,'#2c2927',0,.6);
+    if(f<.4&&Math.random()<dt*26)P(q.x+rnd(-.7,.7),2.1,q.z+rnd(-.7,.7),rnd(-1,1),rnd(3,6),rnd(-1,1),.45,.7,1,Math.random()<.5?'#ff8a1a':'#ffd34d')}
   // bom dan ranjau yang dilempar
   for(let i=lobs.length-1;i>=0;i--){const l=lobs[i];l.t+=dt;const u=Math.min(1,l.t/l.T);
     if(l.tg&&l.tg.alive&&u<.9){const rem=l.T-l.t,a=Math.atan2(l.tz-l.z0,l.tx-l.x0),px=l.tg.x+l.tg.vx*rem-Math.sin(a)*l.off,pz=l.tg.z+l.tg.vz*rem+Math.cos(a)*l.off,k=Math.min(1,dt*9);l.tx+=(px-l.tx)*k;l.tz+=(pz-l.tz)*k}
@@ -1281,7 +1351,8 @@ function step(dt){
         if(s.kind==='b'){hurt(c,s.dmg,s.owner);for(let k=0;k<4;k++)P(s.x,2,s.z,rnd(-6,6),rnd(1,6),rnd(-6,6),.2,.15,0,c.shield>0?'#5fe8f5':'#ffd34d',15)}
         else boom=true;
         dead=true;break}}
-    if(!dead)for(const o of obs){if(Math.hypot(o.x-s.x,o.z-s.z)<o.r){dead=true;if(s.kind!=='b')boom=true;else P(s.x,s.y,s.z,0,2,0,.15,.3,1,'#ffd34d');break}}
+    if(!dead)for(const o of obs){if(s.y<(o.h||99)&&Math.hypot(o.x-s.x,o.z-s.z)<o.r){dead=true;if(s.kind!=='b')boom=true;else{P(s.x,s.y,s.z,0,2,0,.15,.3,1,'#ffd34d');if(o.drum)hitDrum(o,s.dmg,s.owner)}break}}
+    if(!dead&&groundAt(s.x,s.z)>s.y){dead=true;if(s.kind!=='b')boom=true;else P(s.x,s.y,s.z,0,2,0,.15,.3,1,'#ffd34d')}
     if(!dead&&Math.hypot(s.x,s.z)>R){dead=true;if(s.kind!=='b')boom=true}
     if(!dead&&s.life<=0){dead=true;if(s.kind!=='b')boom=true}
     if(dead){
@@ -1357,7 +1428,7 @@ async function openRoom(name,cr){
   net.api=pgOnline()?pgApi:null;
   if(!net.api){const e=new Error('none');e.none=true;throw e}
   const rm=await net.api.join(name,cr);net.rm=rm;if(!net.auto)net.code=rm.code||net.code;net.cdAt=0;net.cdN=0;
-  await rm.presence({...profile(),t:Date.now(),cr:cr?1:null,ph:'lobby',hid:null,nh:null,g:null,sn:null,i:null,u:null,rd:null,out:null,cd:null,bad:null});
+  await rm.presence({...profile(),t:Date.now(),cr:cr?1:null,ok:null,ph:'lobby',hid:null,nh:null,g:null,sn:null,i:null,u:null,rd:null,out:null,cd:null,bad:null});
   net.offs=[rm.onPeers(()=>{},()=>{if(net.rm===rm){net.lost=1}})];return rm;
 }
 function closeRoom(){const r=net.rm;net.tok++;net.rm=null;net.on=net.host=false;net.g=null;net.offs.forEach(f=>f());net.offs=[];if(r)r.leave().catch(()=>{});}
@@ -1381,14 +1452,14 @@ async function playRoom(code,cr){
 function drawLobby(){
   if(view!=='lobby')return;const ps=people(),h=lobbyHost(ps),mine=h&&h.sameTab,priv=!net.auto;
   $('lbT').textContent=t_(priv?'priv':'rnd');$('lbCode').hidden=!priv;$('cpL').hidden=!bridge.multiplayer.isInviteLinkSupported;$('lbCodeT').textContent=net.code;
-  $('lbHost').hidden=!(priv&&mine&&net.rm);$('lbGo').hidden=!priv;$('lbGo').disabled=!mine||ps.filter(p=>p.presence.ph==='lobby').length<2||!!net.g;$('lbBot').hidden=priv;
-  const sig=langNow+ps.map(p=>p.peer+p.presence.nm+p.presence.car+p.presence.co+p.presence.sk+p.presence.ph).join();
-  if(sig!==lbSig){lbSig=sig;$('lbList').innerHTML=ps.slice(0,8).map((p,i)=>{const q=cleanP(p.presence);return `<li class="${p.sameTab?'me':''}"><i style="background:${q.col}"></i><b>${esc(q.nm)}</b><small>${CK[q.car].n}</small>${p.sameTab?`<em>${t_('you')}</em>`:p===h&&priv?`<em>${t_('host')}</em>`:''}</li>`}).join('')}
+  $('lbHost').hidden=!(priv&&mine&&net.rm);$('lbGo').hidden=!priv;$('lbGo').disabled=!net.rm||!!net.g||ps.length<2;const ok=!!(meP()||{presence:{}}).presence.ok;$('lbGo').setAttribute('aria-pressed',ok);if($('lbGo').textContent!==t_(ok?'unr':'go'))$('lbGo').textContent=t_(ok?'unr':'go');$('lbBot').hidden=priv;
+  const sig=langNow+ps.map(p=>p.peer+p.presence.nm+p.presence.car+p.presence.co+p.presence.sk+p.presence.ph+p.presence.ok).join()+ps.indexOf(h);
+  if(sig!==lbSig){lbSig=sig;$('lbList').innerHTML=ps.slice(0,8).map((p,i)=>{const q=cleanP(p.presence);return `<li class="${p.sameTab?'me':''}"><i style="background:${q.col}"></i><b>${esc(q.nm)}</b><small>${CK[q.car].n}</small>${p.sameTab?`<em>${t_('you')}</em>`:p===h&&priv?`<em>${t_('host')}</em>`:''}${priv?`<em class="${p.presence.ok?'ok':'no'}">${t_(p.presence.ok?'rdy':'nrdy')}</em>`:''}</li>`}).join('')}
   if(!net.rm||net.g||!h)return;
   const others=ps.filter(p=>!p.sameTab);
   if(others.some(p=>p.presence.ph==='play'))lbMsg(t_('busy'));
   else if(net.auto)lbMsg(ps.length<2?t_('alone'):Number.isFinite(h.presence.cd)?t_('start',clamp(Math.round(h.presence.cd),0,20)):t_('find'));
-  else lbMsg(mine?t_(ps.length<2?'waitF':'readyH'):t_('waitH',cleanP(h.presence).nm));
+  else{const n=ps.filter(p=>p.presence.ok).length;lbMsg(ps.length<2?t_('waitF'):n?t_('waitR',n,ps.length):t_('readyH'))}
 }
 // data dari pemain lain tidak dipercaya begitu saja
 function cleanP(p){const car=CK[p.car]?p.car:'reli',sk=SK[p.sk]?p.sk:'std',co=int(p.co,0,7,0);return {nm:cleanName(p.nm)||'Player',car,sk,co,col:sk==='std'?COLS[co]:SK[sk].col}}
@@ -1411,6 +1482,8 @@ setInterval(()=>{ // detak lobi
   if(net.auto&&h.sameTab){const n=ps.filter(p=>p.presence.ph==='lobby').length;
     if(n>=2&&!play){if(!net.cdAt||n>net.cdN)net.cdAt=Date.now()+(n>=8?2500:8000);net.cdN=n;const s=Math.ceil((net.cdAt-Date.now())/1000);if(s!==h.presence.cd)pres({cd:Math.max(0,s)});if(s<=0){net.cdAt=0;launch()}}
     else if(net.cdAt){net.cdAt=0;pres({cd:null})}}
+  // room khusus: mulai hanya bila semua yang ada di room sudah menekan Mulai
+  if(!net.auto&&h.sameTab&&ps.length>1&&ps.every(p=>p.presence.ph==='lobby'&&p.presence.ok)&&Date.now()-(net.lz||0)>3000){net.lz=Date.now();launch()}
   const me=meP();if(me)for(const p of ps){if(p.presence.ph==='end')continue;const g=cleanG(p.presence.g);if(g&&g.id!==net.lastG&&g.o.some(e=>e.peer===me.peer)){beginNet(g,me.peer);break}}
   drawLobby();
 },350);
@@ -1423,9 +1496,9 @@ async function beginNet(g,me){
   net.host=curHost()===me;
   if(net.rm.lock)net.rm.lock(true);
   setupMatch(g.o.map(e=>({...e,me:e.peer===me})));
-  pres({ph:'play',rd:g.id,out:null,nh:null,bad:null,i:[0,0,0,0],u:[0,0],sn:null});
+  pres({ph:'play',ok:null,rd:g.id,out:null,nh:null,bad:null,i:[0,0,0,0],u:[0,0],sn:null});
 }
-function backToLobby(){if(net.rm&&net.rm.lock)net.rm.lock(false);net.on=net.host=false;net.g=null;pres({ph:'lobby',out:net.lastG,g:null,sn:null,i:null,u:null,rd:null,nh:null,...profile()});home('lobby')}
+function backToLobby(){if(net.rm&&net.rm.lock)net.rm.lock(false);net.on=net.host=false;net.g=null;pres({ph:'lobby',ok:null,out:net.lastG,g:null,sn:null,i:null,u:null,rd:null,nh:null,...profile()});home('lobby')}
 function curHost(){
   const ps=new Map(peersNow().map(p=>[p.peer,p.presence])),bad=new Set();
   for(const k of net.order){const q=ps.get(k);if(q&&typeof q.bad==='string'&&q.bad.startsWith(net.g.id+' '))bad.add(q.bad.slice(net.g.id.length+1))}
@@ -1453,7 +1526,8 @@ function ctlFor(c,dt){
 }
 function sendSnap(){
   net.sn++;pres({sn:{n:net.sn,t:I(time*100)/100,s:state==='count'?0:state==='play'?1:2,c:I(count*100)/100,e:net.ev,
-    a:cars.map(c=>{const q=c.ctl||{};return [I(c.x*20),I(c.z*20),I(wrap(c.a)*200),I(c.vx*10),I(c.vz*10),I(c.hp*2),I(c.boost),I(c.heat),(q.fire?1:0)|(c.boosting?2:0)|(c.over?4:0)|(c.alive?8:0),I(c.y*10),I(c.vy*10),I(c.shield*10),I(Math.max(0,c.frz)*10),I((q.th||0)*100),I((q.st||0)*100),c.kills,c.slots.map(s=>PT.findIndex(t=>t.k===s.k)+'.'+s.n).join('_'),c.ack||0]}),
+    a:cars.map(c=>{const q=c.ctl||{};return [I(c.x*20),I(c.z*20),I(wrap(c.a)*200),I(c.vx*10),I(c.vz*10),I(c.hp*2),I(c.boost),I(c.heat),(q.fire?1:0)|(c.boosting?2:0)|(c.over?4:0)|(c.alive?8:0)|(c.saw>0?16:0),I(c.y*10),I(c.vy*10),I(c.shield*10),I(Math.max(0,c.frz)*10),I((q.th||0)*100),I((q.st||0)*100),c.kills,c.slots.map(s=>PT.findIndex(t=>t.k===s.k)+'.'+s.n).join('_'),c.ack||0]}),
+    d:drums.reduce((a,q,i)=>a|(q.dead?1<<i:0),0),
     p:picks.map(p=>[p.id,p.ti,I(p.x*5),I(p.z*5),I(p.y*5)])}});
 }
 const fin=(v,d=0)=>Number.isFinite(v)?v:d;
@@ -1466,6 +1540,7 @@ function applySnap(sn){
     const c=cars[e[2]];if(!c)continue;
     if(e[1]==='u'&&c.alive&&PT[e[3]])shoot(c,PT[e[3]].k,cars[e[4]]||null);
     else if(e[1]==='k'&&c.alive){c.lastHit=cars[e[3]]||null;c.lastHitT=time;c.hp=0;eliminate(c)}
+    else if(e[1]==='d'&&drums[e[3]]){const q=drums[e[3]];if(!q.dead){drumDown(q);explode(q.x,q.z,13.5,84,e[4]?c:null,2,true)}}
     else if(e[1]==='c'&&PT[e[3]]){const p=picks.find(p=>p.id===e[4]);collectFx(c,PT[e[3]],p||c)}}
   sn.a.forEach((q,i)=>{const c=cars[i],me=c===player,bits=q[8]|0;if(!Array.isArray(q))return;
     if(!(bits&8)){if(c.alive){c.hp=0;eliminate(c)}return}if(!c.alive)return;
@@ -1475,10 +1550,11 @@ function applySnap(sn){
       if(h){const ex=x-h.x,ez=z-h.z,ea=wrap(a-h.a),far=Math.hypot(ex,ez)>9,k=far?1:.14;c.x+=ex*k;c.z+=ez*k;c.a+=ea*k;c.vx+=(vx-h.vx)*(far?1:.10);c.vz+=(vz-h.vz)*(far?1:.10);for(const o of net.hist){o.x+=ex*k;o.z+=ez*k;o.a+=ea*k}while(net.hist.length&&net.hist[0].t<q[17]-50)net.hist.shift()}
     }else{const lag=.06;c.nx=x+vx*lag;c.nz=z+vz*lag;c.na=a;if(Math.hypot(c.nx-c.x,c.nz-c.z)>10){c.x=c.nx;c.z=c.nz;c.a=a}c.vx+=(vx-c.vx)*.6;c.vz+=(vz-c.vz)*.6}
     if(hp<c.hp-.4){c.flash=.12;if(me)hitGlow=Math.min(1,hitGlow+(c.hp-hp)/28)}c.hp=hp;
-    c.boost=clamp(fin(q[6]),0,100);c.heat=clamp(fin(q[7]),0,100);c.over=!!(bits&4);const y=clamp(fin(q[9])/10,0,20);if(Math.abs(y-c.y)>.5||!y){c.y=y;c.vy=fin(q[10])/10}c.shield=clamp(fin(q[11])/10,0,6);c.frz=clamp(fin(q[12])/10,0,4);
+    c.boost=clamp(fin(q[6]),0,100);c.heat=clamp(fin(q[7]),0,100);c.over=!!(bits&4);const y=clamp(fin(q[9])/10,0,20);if(bits&16){if(!(c.saw>0))c.saw=.6;else if(c.saw<.3)c.saw=.3}else c.saw=0;if(Math.abs(y-c.y)>(me?1.4:.5)||(!y&&!me)){const gh=groundAt(c.x,c.z);c.y=Math.max(y,gh);c.vy=fin(q[10])/10;c.air=c.y>gh+.3||c.vy>0;if(!c.air)c.jmp=false;else if(!c.jmp&&c.vy>4)c.jmp=true}c.shield=clamp(fin(q[11])/10,0,6);c.frz=clamp(fin(q[12])/10,0,4);
     c.kills=int(q[15],0,99,0);c.slots=String(q[16]||'').split('_').filter(Boolean).slice(0,3).map(s=>{const [k,n]=s.split('.').map(Number);return PT[k]?{k:PT[k].k,n:int(n,1,9,1)}:null}).filter(Boolean);
     c.ack=fin(q[17]);if(!me)c.ctl={th:clamp(fin(q[13]),-100,100)/100,st:clamp(fin(q[14]),-100,100)/100,fire:!!(bits&1),b:!!(bits&2),use:-1,err:0};
   });
+  if(Number.isInteger(sn.d))drums.forEach((q,i)=>{const d=!!(sn.d>>i&1);if(d&&!q.dead)drumDown(q);else if(!d&&q.dead)drumUp(q)});
   if(Array.isArray(sn.p)){const ids=new Set();
     for(const q of sn.p.slice(0,12)){const ti=int(q[1],0,PT.length-1,0);ids.add(q[0]);let p=picks.find(p=>p.id===q[0]);if(!p){p=addPick(ti,clamp(fin(q[2])/5,-R,R),clamp(fin(q[3])/5,-R,R),clamp(fin(q[4])/5,0,30));p.id=q[0];net.ids=Math.max(net.ids,fin(q[0]))}else if(Math.abs(p.y-q[4]/5)>2)p.y=clamp(fin(q[4])/5,0,30)}
     for(let i=picks.length-1;i>=0;i--)if(!ids.has(picks[i].id)){scene.remove(picks[i].m);picks.splice(i,1)}}
@@ -1499,11 +1575,11 @@ function netFrame(dt,now){
 }
 document.addEventListener('visibilitychange',()=>{if(!net.on)return;if(document.hidden)pres({hid:1,nh:net.g.id});else setTimeout(()=>pres({hid:null}),900)});
 /* tombol daring */
-$('rndBtn').onclick=()=>playRandom();$('roomBtn').onclick=()=>go('friend');
-$('mkBtn').onclick=()=>playRoom('',true);
-const joinCode=()=>{const c=$('codeIn').value.trim().toLowerCase();if(!/^[0-9a-z]{8}$/.test(c)){$('codeMsg').textContent=t_('bad');$('codeIn').focus();return}$('codeMsg').textContent='';playRoom(c,false)};
+$('rndBtn').onclick=()=>needName(playRandom);$('roomBtn').onclick=()=>needName(()=>go('friend'));
+$('mkBtn').onclick=()=>playRoom(rid(4),true);
+const joinCode=()=>{const c=$('codeIn').value.trim().toLowerCase();if(!/^[a-z0-9]{4}$/.test(c)){$('codeMsg').textContent=t_('bad');$('codeIn').focus();return}$('codeMsg').textContent='';playRoom(c,false)};
 $('jnBtn').onclick=joinCode;$('codeIn').onkeydown=e=>{if(e.key==='Enter')joinCode()};
-$('lbGo').onclick=()=>{if(!net.g)launch()};$('lbLeave').onclick=()=>{closeRoom();home()};$('lbBot').onclick=()=>{closeRoom();go('home');quickPlay()};
+$('lbGo').onclick=()=>{const m=meP();if(net.g||!m)return;pres({ok:m.presence.ok?null:1});setTimeout(drawLobby,60)};$('lbLeave').onclick=()=>{closeRoom();home()};$('lbBot').onclick=()=>{closeRoom();go('home');quickPlay()};
 const copy=async(b,s)=>{let ok=false;try{if(bridge.clipboard&&bridge.clipboard.isSupported)await bridge.clipboard.write(s);else await navigator.clipboard.writeText(s);ok=true}catch(e){}if(!ok)return;const o=b.textContent;b.textContent=t_('copied');setTimeout(()=>{b.textContent=o},1400)};
 $('cpC').onclick=()=>copy($('cpC'),net.code);$('cpL').onclick=async()=>{try{copy($('cpL'),await bridge.multiplayer.getInviteLink())}catch(e){}};
 /* ---------- Playgama Bridge ---------- */
@@ -1554,6 +1630,16 @@ function tutor(dt){
 }
 function pgFrame(dt){engineSound();tutor(dt||.016);const p=state==='play'||state==='count';if(p!==pgPlaying&&state!=='pause'){pgPlaying=p;pgMsg(p?'gameplay_started':'gameplay_stopped')}}
 /* main daring lewat Bridge: tiap pemain menyiarkan bagian keadaannya yang berubah */
+// kode 4 karakter: dicari lewat daftar room, mulai dari wilayah sendiri lalu wilayah lain
+async function joinShort(M,code,playerName){
+  if(code.length>4)return M.joinRoom(code,{playerName}); // dari tautan undangan
+  const find=async()=>(await M.getRooms({filter:{mode:'priv',v:1,code}}))[0];
+  let r=await find();if(r)return M.joinRoom(r.id,{playerName});
+  let ids=[];try{ids=await M.getRegions()}catch(e){}
+  const own=M.region;for(const id of ids){if(id===own)continue;M.setRegion(id);try{r=await find()}catch(e){r=null}if(r)break}
+  if(own)M.setRegion(own);if(r)return M.joinRoom(r.id,{playerName});
+  const e=new Error('none');e.code='MULTIPLAYER_ROOM_NOT_FOUND';throw e;
+}
 const pgApi={
   async join(name,cr){
     const M=bridge.multiplayer,EV=bridge.EVENT_NAME,P=new Map(),has=new Set(),on=[],opt={playerName:myName(),maxPlayers:8};let mine={},sent={},open=true,lostCb=null,tm=0;
@@ -1565,17 +1651,17 @@ const pgApi={
     L(EV.MULTIPLAYER_PLAYER_LEFT,p=>{if(p){P.delete(p.id);has.delete(p.id)}});
     L(EV.MULTIPLAYER_STATE_CHANGED,s=>{if(s==='connected')full()});
     L(EV.MULTIPLAYER_ROOM_LEFT,r=>{if(open&&r!=='left'){open=false;off();if(lostCb)lostCb()}});
-    let made=!!cr;const filter={mode:'random',v:1};
+    let made=!!cr,short='';const filter={mode:'random',v:1};
     try{
       if(M.isInRoom){M.leaveRoom();await sleep(150)}
       if(name==='rnd-1'){await M.joinOrCreateRoom({...opt,filter});made=true}
       else if(name.startsWith('rnd-')){await M.createRoom({...opt,filter,isVisible:true});made=true}
-      else if(cr)await M.createRoom(opt);
-      else await M.joinRoom(name.slice(2).toUpperCase(),{playerName:opt.playerName});
+      else if(cr){short=name.slice(2).toUpperCase();await M.createRoom({...opt,isVisible:true,filter:{mode:'priv',v:1,code:short}})}
+      else await joinShort(M,name.slice(2).toUpperCase(),opt.playerName);
     }catch(e){open=false;off();throw e}
     if(M.room)made=made&&(name!=='rnd-1'||M.players.length<2);
     let ask=0;tm=setInterval(()=>{flush();const n=performance.now();if(open&&n-ask>700&&M.state==='connected'){ask=n;for(const p of M.players)if(p.id!==M.playerId&&!has.has(p.id))M.send('q',null,{to:p.id})}},45);full();
-    return {code:M.roomId||'',lock:v=>{if(made&&open)try{M.setRoomOpen(!v)}catch(e){}},
+    return {code:short,lock:v=>{if(made&&open)try{M.setRoomOpen(!v)}catch(e){}},
       presence:async o=>{for(const k in o)if(o[k]===null||o[k]===undefined)delete mine[k];else mine[k]=o[k];mine={...mine}},
       peers:()=>open?M.players.map(p=>{const me=p.id===M.playerId;return {peer:p.id,kind:'viewer',isMe:me,sameTab:me,presence:me?mine:P.get(p.id)||{}}}):[],
       onPeers:(a,b)=>{lostCb=b;return()=>{lostCb=null}},
@@ -1589,7 +1675,7 @@ const pgApi={
 const tmpV=new THREE.Vector3();let voX=0,voY=.05;
 function syncVisuals(dt){
   for(const c of cars){
-    const mm=c.mesh;mm.g.position.set(c.x,c.y,c.z);mm.g.rotation.y=-c.a;mm.g.rotation.z=c.y>.4?Math.sin(time*7)*.22:0;
+    const mm=c.mesh;mm.g.position.set(c.x,c.y,c.z);mm.g.rotation.y=-c.a;{const gh=c.air?0:(groundAt(c.x+Math.cos(c.a)*1.5,c.z+Math.sin(c.a)*1.5)-groundAt(c.x-Math.cos(c.a)*1.5,c.z-Math.sin(c.a)*1.5))/3,f=c.vx*Math.cos(c.a)+c.vz*Math.sin(c.a);const w=c.air?(c.jmp?clamp(Math.atan2(c.vy,Math.max(12,Math.abs(f)))*.75*(f<0?-1:1),-.4,.45):Math.sin(time*7)*.22):c.alive?Math.atan(clamp(gh,-.6,.6)):0;c.pit=(c.pit||0)+(w-(c.pit||0))*Math.min(1,dt*11);mm.g.rotation.z=c.pit}
     if(c.alive){
       mm.body.rotation.x=clamp(-c.slip*.012,-.12,.12);
       c.hpv=Math.max(c.hp,c.hpv-dt*70);mm.bm.emissiveIntensity=(mm.bm.userData.glow||0)+(c.flash>0?.1:0);mm.ice.visible=c.frz>.05&&c.frz<9;
@@ -1597,11 +1683,14 @@ function syncVisuals(dt){
       mm.body.rotation.z=clamp((mm.pf||0)*.004,-.05,.05);const fs=c.vx*Math.cos(c.a)+c.vz*Math.sin(c.a);mm.pf=(mm.pf||0)*.9+clamp((fs-(mm.ls||0))/Math.max(dt,.001),-40,40)*.1;mm.ls=fs;
       mm.spin*=Math.pow(.15,dt);mm.barrels.rotation.x+=mm.spin*dt;
       const ta=wrap((c.las>0?c.lasA??c.a:aimAngle(c,.5))-c.a);mm.ty+=(ta-mm.ty)*Math.min(1,dt*9);mm.turret.rotation.y=-mm.ty;
+      if(c.saw>0){if(!mm.saws){const g=mm.saws=new THREE.Group();for(let k=0;k<3;k++)g.add(A3.saw.clone());const r=c.r+2.7,t=new THREE.Mesh(new THREE.RingGeometry(r-.55,r+.55,56),addM('#ffb35a',.22));t.material.side=THREE.DoubleSide;t.rotation.x=-Math.PI/2;g.add(t);scene.add(g)}
+        const g=mm.saws,q=Math.min(1,c.saw*3,(8-c.saw)*4+.15);g.visible=c.saw>1.2||Math.sin(c.saw*40)>-.4;for(let k=0;k<3;k++){const [x,z]=sawAt(c,k),m=g.children[k];m.position.set(x,c.y+1.15,z);m.rotation.y=-time*26;m.scale.setScalar(Math.max(.05,q))}g.children[3].position.set(c.x,c.y+1.1,c.z)}
+      else if(mm.saws)mm.saws.visible=false;
       mm.sh.visible=c.shield>0;if(c.shield>0)mm.sh.material.opacity=.18+.1*Math.sin(time*12)+(c.shield<1.5&&Math.sin(time*30)>0?.15:0);
       if(c.las>0&&c.lasL){if(!mm.beam){mm.beam=new THREE.Group();mm.beam.add(new THREE.Mesh(LG,addM('#ffffff',.95)),new THREE.Mesh(LG,addM('#ff3fe0',.4)));scene.add(mm.beam)}
         const L=c.lasL,k=1+.3*Math.sin(time*70),ux=Math.cos(c.lasA),uz=Math.sin(c.lasA);mm.beam.visible=true;mm.beam.position.set(c.x+ux,c.gy+c.y,c.z+uz);mm.beam.rotation.y=-c.lasA;mm.beam.children[0].scale.set(L,.1*k,.1*k);mm.beam.children[1].scale.set(L,.38*k,.38*k)}
       else if(mm.beam)mm.beam.visible=false;
-    }else{if(mm.beam)mm.beam.visible=false;c.y=Math.max(0,c.y-dt*12);if(Math.random()<.08)P(c.x,1.8,c.z,rnd(-.5,.5),rnd(2,3),rnd(-.5,.5),1.6,.8,2,'#333',0,.5)}
+    }else{if(mm.beam)mm.beam.visible=false;if(mm.saws)mm.saws.visible=false;c.y=Math.max(groundAt(c.x,c.z),c.y-dt*12);if(Math.random()<.08)P(c.x,1.8,c.z,rnd(-.5,.5),rnd(2,3),rnd(-.5,.5),1.6,.8,2,'#333',0,.5)}
   }
   for(const c of cars){const d=c.drv;if(!d)continue;d.t+=dt;
     if(d.seat){d.head.rotation.y=-c.steer*.6;d.head.rotation.x=sn(time*6+c.x)*.03;continue}
@@ -1638,7 +1727,7 @@ function updateCamera(dt){
   const sx=(Math.random()-.5)*shake,sy=(Math.random()-.5)*shake;
   tmpV.set(t.x-fx*dist+sx,5+sp*.03+t.y*.5+sy,t.z-fz*dist);
   camera.position.lerp(tmpV,Math.min(1,dt*8));
-  camera.lookAt(t.x+fx*6,1.8,t.z+fz*6);
+  camera.lookAt(t.x+fx*6,1.8+t.y*.55,t.z+fz*6);
   focus={x:t.x,z:t.z};
   sun.position.set(t.x+61,76,t.z+36);sun.target.position.set(t.x,0,t.z);
 }
@@ -1709,7 +1798,9 @@ function drawHUD(){
   hx.fillStyle='rgba(0,0,0,.55)';hx.beginPath();hx.arc(mx,my,mr+4,0,Math.PI*2);hx.fill();
   hx.strokeStyle='rgba(255,255,255,.6)';hx.lineWidth=2;hx.beginPath();hx.arc(mx,my,mr,0,Math.PI*2);hx.stroke();
   hx.fillStyle='rgba(255,90,20,.55)';for(const o of pools){hx.beginPath();hx.arc(mx+o.x*ms,my+o.z*ms,o.r*ms,0,7);hx.fill()}
-  hx.fillStyle='rgba(255,255,255,.25)';for(const o of obs){hx.beginPath();hx.arc(mx+o.x*ms,my+o.z*ms,Math.max(1.5,o.r*ms),0,Math.PI*2);hx.fill()}
+  hx.fillStyle='rgba(255,255,255,.25)';for(const o of obs){if(o.drum)continue;hx.beginPath();hx.arc(mx+o.x*ms,my+o.z*ms,Math.max(1.5,o.r*ms),0,Math.PI*2);hx.fill()}
+  hx.fillStyle='#ff7a2e';for(const q of drums)if(!q.dead)hx.fillRect(mx+q.x*ms-1.5,my+q.z*ms-1.5,3,3);
+  hx.fillStyle='rgba(255,211,77,.75)';for(const r of ramps){const a=5.5*ms,b=4*ms,X=mx+r.x*ms,Y=my+r.z*ms;hx.beginPath();hx.moveTo(X+r.ux*a,Y+r.uz*a);hx.lineTo(X-r.ux*a-r.uz*b,Y-r.uz*a+r.ux*b);hx.lineTo(X-r.ux*a+r.uz*b,Y-r.uz*a-r.ux*b);hx.fill()}
   for(const k of coins){hx.fillStyle='#ffc21a';hx.fillRect(mx+k.x*ms-1,my+k.z*ms-1,2,2)}
   for(const p of picks){hx.fillStyle='#fff';hx.fillRect(mx+p.x*ms-3.5,my+p.z*ms-3.5,7,7);hx.fillStyle=p.t.col;hx.fillRect(mx+p.x*ms-2.5,my+p.z*ms-2.5,5,5)}
   for(const w of winds){hx.strokeStyle='#e8dcc6';hx.lineWidth=1.5;hx.beginPath();hx.arc(mx+w.x*ms,my+w.z*ms,5,0,7);hx.stroke()}
@@ -1764,7 +1855,7 @@ function loop(now){
 }
 
 function quickPlay(){if(arenaNow===S.arena)newGame();else useArena(S.arena).then(()=>{if(arenaNow===S.arena&&state==='menu')newGame()})}
-$('startBtn').onclick=quickPlay;
+$('startBtn').onclick=()=>needName(quickPlay);
 $('againBtn').onclick=()=>adBreak(()=>net.on?backToLobby():newGame());
 $('adBtn').onclick=()=>askReward(rewGain,$('adBtn'),$('adMsg'),true,'double_coins');$('adShop').onclick=()=>askReward(AD_SHOP,$('adShop'),$('adMsg2'),false,'shop_coins');
 document.querySelectorAll('.mute').forEach(b=>b.onclick=()=>{S.mute=!S.mute;save();initAudio();applyAudio()});
@@ -1777,7 +1868,7 @@ $('pauseBtn').onclick=()=>{$('pauseBtn').blur();if(state==='play'||state==='coun
 
 function start(data){
   if(data&&data.S&&data.S.rev>S.rev)S=clean(data.S);
-  refresh();home();useArena(S.arena).then(()=>{$('shopBtn').disabled=false;setModes(true);const m=pgOnline()&&bridge.multiplayer.launchRoomId;if(m)playRoom(m,false)}).catch(e=>failLoad(e));
+  refresh();home();useArena(S.arena).then(()=>{$('shopBtn').disabled=false;setModes(true);loadPct(100);requestAnimationFrame(()=>requestAnimationFrame(()=>$('load').classList.add('off')));const m=pgOnline()&&bridge.multiplayer.launchRoomId;needName(()=>{if(m)playRoom(m,false)})}).catch(e=>failLoad(e));
   if(!pgLoaded)(async()=>{for(;;){try{lateSave((await readTry()).v);return}catch(e){await new Promise(r=>setTimeout(r,3000))}}})();
   (async()=>{await new Promise(r=>setTimeout(r,1200));for(const c of CARS)try{await loadCar(c.k)}catch(e){}})();
   requestAnimationFrame(t=>{last=t;loop(t)});
